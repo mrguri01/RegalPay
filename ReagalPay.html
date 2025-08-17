@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>RegalPay — Insurance</title>
+  <style>
+    :root{
+      --brand:#3b60ff;
+      --brand2:#6a8cff;
+      --bg:#0b1220;
+      --card:#111a2e;
+      --text:#e9edf7;
+      --muted:#9fb0d0;
+      --btn:#0f1f3f;
+      --radius:16px;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100svh;
+      font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Inter,Arial,sans-serif;
+      color:var(--text);
+      background: radial-gradient(1000px 600px at 80% -10%, #1a2a6c55, transparent),
+                  radial-gradient(800px 500px at -10% 120%, #2a4bf855, transparent),
+                  var(--bg);
+      display:flex;align-items:center;justify-content:center;padding:24px;
+    }
+    .app{
+      width:100%;max-width:520px;background:linear-gradient(180deg,#0f1730 0%,#0b1222 100%);
+      border:1px solid #1f2c55;border-radius:var(--radius);box-shadow:var(--shadow);padding:28px 22px;
+    }
+    .brand{
+      display:flex;gap:12px;align-items:center;margin-bottom:8px
+    }
+    .logo{
+      width:44px;height:44px;border-radius:12px;
+      background: linear-gradient(135deg,var(--brand),var(--brand2));
+      display:grid;place-items:center;font-weight:800;color:white;letter-spacing:.5px;
+      box-shadow:0 6px 18px rgba(59,96,255,.35);
+    }
+    h1{font-size:22px;margin:0}
+    p.sub{margin:6px 0 20px;color:var(--muted);font-size:14px}
+    .card{
+      background:var(--card);border:1px solid #1a264a;border-radius:var(--radius);
+      padding:18px;margin-top:12px
+    }
+    .btn{
+      width:100%;padding:16px 18px;margin-top:12px;border:0;border-radius:14px;
+      background:linear-gradient(135deg,var(--brand),var(--brand2));
+      color:white;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(59,96,255,.35);
+      transition:transform .08s ease,filter .2s ease;display:flex;align-items:center;justify-content:center;gap:10px;
+    }
+    .btn:active{transform:translateY(1px)}
+    .btn.secondary{
+      background:#18264e;color:#e6ecff;border:1px solid #263b7a;box-shadow:none;font-weight:600
+    }
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    .row .btn{flex:1 1 220px}
+    .footer{
+      display:flex;justify-content:space-between;align-items:center;margin-top:16px;color:var(--muted);font-size:13px
+    }
+    a{color:#bfcfff;text-decoration:none}
+    a:hover{text-decoration:underline}
+  </style>
+</head>
+<body>
+  <div class="app" role="application" aria-label="RegalPay Insurance">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">RP</div>
+      <div>
+        <h1>RegalPay</h1>
+        <p class="sub">Buy insurance in minutes</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <button class="btn" onclick="openLink('Bike Insurance')">🏍️  Bike Insurance</button>
+        <button class="btn" onclick="openLink('Car Insurance')">🚗  Car Insurance</button>
+      </div>
+
+      <button class="btn secondary" onclick="openInNewTab()">
+        ↗️  Open in Browser Tab
+      </button>
+    </div>
+
+    <div class="footer">
+      <span>Powered by RegalPay</span>
+      <a href="mailto:regalpayteam@gmail.com">Support: regalpayteam@gmail.com</a>
+    </div>
+  </div>
+
+  <script>
+    // Your affiliate / partner link (same for Bike & Car per your instructions)
+    const INSURANCE_URL = 'https://motor.karoinsure.com/dashboard-revamp/landing-page/1ymzlvujVk';
+
+    function openLink(product){
+      // Try to open in the same tab for a smoother feel on mobile
+      // (Some browsers block iframes for external sites; direct navigation is safest.)
+      window.location.href = INSURANCE_URL;
+      // If you prefer staying on this page and opening a new tab instead, comment the line above
+      // and uncomment the line below:
+      // window.open(INSURANCE_URL, '_blank', 'noopener');
+    }
+
+    function openInNewTab(){
+      window.open(INSURANCE_URL, '_blank', 'noopener');
+    }
+  </script>
+</body>
+</html>
